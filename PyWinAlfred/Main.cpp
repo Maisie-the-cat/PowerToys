@@ -3,8 +3,11 @@
 #include <thread>
 #include <future>
 
+int i = 0;
+
 extern "C" __declspec(dllexport) void InitPythonEnv()
 {
+    i++;
 	Py_Initialize();
 	PyEval_InitThreads();
 }
@@ -27,6 +30,7 @@ char* Exec(char* directory, char* file, char* method, char* para)
 {
 	PyObject *pName, *pModule, *pDict, *pFunc, *pValue, *pClass, *pInstance;
 	char *error;
+    i++;
 
 	PyThreadState* global_state = PyThreadState_Get();
 	PyThreadState* ts = Py_NewInterpreter();
