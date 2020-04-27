@@ -17,6 +17,11 @@ namespace Microsoft.PowerToys.Settings.UI.Lib
             this.Value = false;
         }
 
+        public BoolProperty(bool value)
+        {
+            Value = value;
+        }
+
         [JsonPropertyName("value")]
         public bool Value { get; set; }
 
