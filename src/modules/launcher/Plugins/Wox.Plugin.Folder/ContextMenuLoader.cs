@@ -19,23 +19,26 @@ namespace Wox.Plugin.Folder
             _context = context;
         }
 
-        public List<Result> LoadContextMenus(Result selectedResult)
+        public List<ContextMenuResult> LoadContextMenus(Result selectedResult)
         {
-            var contextMenus = new List<Result>();
+            var contextMenus = new List<ContextMenuResult>();
             if (selectedResult.ContextData is SearchResult record)
             {
                 if (record.Type == ResultType.File)
                 {
-                    contextMenus.Add(CreateOpenWithEditorResult(record));
                     contextMenus.Add(CreateOpenContainingFolderResult(record));
                 }
 
                 var icoPath = (record.Type == ResultType.File) ? Main.FileImagePath : Main.FolderImagePath;
                 var fileOrFolder = (record.Type == ResultType.File) ? "file" : "folder";
-                contextMenus.Add(new Result
+                contextMenus.Add(new ContextMenuResult
                 {
                     Title = "Copy path",
+                    Glyph = "\xE8C8",
+                    FontFamily = "Segoe MDL2 Assets",
                     SubTitle = $"Copy the current {fileOrFolder} path to clipboard",
+                    AcceleratorKey = "C",
+                    AcceleratorModifiers = "Control",
                     Action = (context) =>
                     {
                         try
@@ -50,91 +53,22 @@ namespace Wox.Plugin.Folder
                             _context.API.ShowMsg(message);
                             return false;
                         }
-                    },
-                    IcoPath = Main.CopyImagePath
+                    }
                 });
-
-                contextMenus.Add(new Result
-                {
-                    Title = $"Copy {fileOrFolder}",
-                    SubTitle = $"Copy the {fileOrFolder} to clipboard",
-                    Action = (context) =>
-                    {
-                        try
-                        {
-                            Clipboard.SetFileDropList(new System.Collections.Specialized.StringCollection { record.FullPath });
-                            return true;
-                        }
-                        catch (Exception e)
-                        {
-                            var message = $"Fail to set {fileOrFolder} in clipboard";
-                            LogException(message, e);
-                            _context.API.ShowMsg(message);
-                            return false;
-                        }
-                        
-                    },
-                    IcoPath = icoPath
-                });
-
-                if (record.Type == ResultType.File || record.Type == ResultType.Folder)
-                    contextMenus.Add(new Result
-                    {
-                        Title = $"Delete {fileOrFolder}",
-                        SubTitle = $"Delete the selected {fileOrFolder}",
-                        Action = (context) =>
-                        {
-                            try
-                            {
-                                if (record.Type == ResultType.File)
-                                    File.Delete(record.FullPath);
-                                else
-                                    Directory.Delete(record.FullPath);
-                            }
-                            catch(Exception e)
-                            {
-                                var message = $"Fail to delete {fileOrFolder} at {record.FullPath}";
-                                LogException(message, e);
-                                _context.API.ShowMsg(message);
-                                return false;
-                            }
-
-                            return true;
-                        },
-                        IcoPath = Main.DeleteFileFolderImagePath
-                    });
-
-                if (record.Type == ResultType.File && CanRunAsDifferentUser(record.FullPath))
-                    contextMenus.Add(new Result
-                    {
-                        Title = "Run as different user",
-                        Action = (context) =>
-                        {
-                            try
-                            {
-                                Task.Run(()=> ShellCommand.RunAsDifferentUser(record.FullPath.SetProcessStartInfo()));
-                            }
-                            catch (FileNotFoundException e)
-                            {
-                                var name = "Plugin: Folder";
-                                var message = $"File not found: {e.Message}";
-                                _context.API.ShowMsg(name, message);
-                            }
-
-                            return true;
-                        },
-                        IcoPath = "Images/user.png"
-                    });
             }
 
             return contextMenus;
         }
 
-        private Result CreateOpenContainingFolderResult(SearchResult record)
+        private ContextMenuResult CreateOpenContainingFolderResult(SearchResult record)
         {
-            return new Result
+            return new ContextMenuResult
             {
                 Title = "Open containing folder",
+                Glyph = "\xE838",
+                FontFamily = "Segoe MDL2 Assets",
+                AcceleratorKey = "E",
+                AcceleratorModifiers = "Control,Shift",
                 Action = _ =>
                 {
                     try
@@ -150,8 +84,7 @@ namespace Wox.Plugin.Folder
                     }
 
                     return true;
-                },
-                IcoPath = Main.FolderImagePath
+                }
             };
         }
 
