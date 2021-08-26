@@ -12,7 +12,7 @@
 
 ## Functional tests
 
- Regressions:  
+ Regressions:
  - [ ] https://github.com/microsoft/PowerToys/issues/1414#issuecomment-593529038
  - [ ] https://github.com/microsoft/PowerToys/issues/1524
 
@@ -58,7 +58,7 @@
 - [ ] Duplicate a template and a custom layout
 - [ ] Delete layout
 - [ ] Edit templates (number of zones, spacing, distance to highlight adjacent zones). Verify after reopening the editor that saved settings are kept the same.
-- [ ] Edit canvas layout: zones size and position, create or delete zones. 
+- [ ] Edit canvas layout: zones size and position, create or delete zones.
 - [ ] Edit grid layout: split, merge, resize zones.
 - [ ] Check `Save and apply` and `Cancel` buttons behavior after editing.
 - [ ] Assign a layout to each monitor.
@@ -66,7 +66,7 @@
 
 
 ## FancyZones
-- [ ] Switch between `Allow zones to span across monitors` on and off. Verify that layouts are applied correctly in both cases. 
+- [ ] Switch between `Allow zones to span across monitors` on and off. Verify that layouts are applied correctly in both cases.
 - [ ] Change zone colors and opacity.
 - [ ] Exclude some apps, verify that they're not applicable to a zone.
 - [ ] Launch PT in user mode, try to assign a window with administrator privileges to a zone. Verify the notification is shown.
@@ -77,8 +77,8 @@
 * Switch between layouts with quick keys.
     - [ ] Switch with `Win` + `Ctrl` + `Alt` + `key`
     - [ ] Switch with just a key while dragging a window.
-* Change screen resolution or scaling. 
-    - [ ] Assign grid layout, verify that the assigned layout fits the screen. 
+* Change screen resolution or scaling.
+    - [ ] Assign grid layout, verify that the assigned layout fits the screen.
       NOTE: canvas layout could not fit the screen if it was created on a monitor with a different resolution.
 - [ ] Disable FZ
 - [ ] Re-enable FZ, verify that everything is in the same state as it was before disabling.
@@ -116,7 +116,7 @@
 - [ ] Resize images using dimension: Pixels
 
 - [ ] Change `Filename format` to `%1 - %2 - %3 - %4 - %5 - %6` and check if the new format is applied to resized images
-- [ ] Check `Use original date modified` and verify that modified date is not changed for resized images. Take into account that `Resize the original pictures(don't create copy)` should be selected 
+- [ ] Check `Use original date modified` and verify that modified date is not changed for resized images. Take into account that `Resize the original pictures(don't create copy)` should be selected
 - [ ] Check `Make pictures smaller but not larger` and verify that smaller pictures are not resized
 - [ ] Check `Resize the original pictures (don't create copies)` and verify that the original picture is resized and a copy is not created
 - [ ] Uncheck `Ignore the orientation of pictures` and verify that swapped width and height will actually resize a picture if the width is not equal to the height
@@ -169,21 +169,21 @@ For all the remapping below, try pressing and releasing the remapped key/shortcu
     - [ ] Exclude Folders/Files/Subfolder Items (could be selected several)
     - [ ] Item Name/Extension Only (one at the time)
     - [ ] Enumerate Items
-    - [ ] Case Sensitive 
+    - [ ] Case Sensitive
     - [ ] Match All Occurrences. If checked, all matches of text in the `Search` field will be replaced with the Replace text. Otherwise, only the first instance of the `Search` for text in the file name will be replaced (left to right).
     * Use regular expressions
         - [ ] Search with an expression (e.g. `(.*).png`)
         - [ ] Replace with an expression (e.g. `foo_$1.png`)
         - [ ] Replace using file creation date and time (e.g. `$hh-$mm-$ss-$fff` `$DD_$MMMM_$YYYY`)
         - [ ] Turn on `Use Boost library` and test with Perl Regular Expression Syntax (e.g. `(?<=t)est`)
-    * File list filters. 
-        - [ ] In the `preview` window uncheck some items to exclude them from renaming. 
-        - [ ] Click on the `Renamed` column to filter results. 
+    * File list filters.
+        - [ ] In the `preview` window uncheck some items to exclude them from renaming.
+        - [ ] Click on the `Renamed` column to filter results.
         - [ ] Click on the `Original` column to cycle between checked and unchecked items.
 
 ## PowerToys Run
 
- * Enable PT Run in settings and ensure that the hotkey brings up PT Run 
+ * Enable PT Run in settings and ensure that the hotkey brings up PT Run
    - [ ] when PowerToys is running unelevated on start-up
    - [ ] when PowerToys is running as admin on start-up
    - [ ] when PowerToys is restarted as admin, by clicking the restart as admin button in settings.
@@ -205,10 +205,10 @@ For all the remapping below, try pressing and releasing the remapped key/shortcu
    - [ ] System - test `lock`.
    - [ ] System - test `empty recycle bin`.
    - [ ] System - test `shutdown`.
- 
+
  - [ ] Disable PT Run and ensure that the hotkey doesn't bring up PT Run.
- 
- - [ ] Test tab navigation. 
+
+ - [ ] Test tab navigation.
 
  * Test Plugin Manager
    - [ ] Enable/disable plugins and verify changes are picked up by PT Run
@@ -216,7 +216,7 @@ For all the remapping below, try pressing and releasing the remapped key/shortcu
    - [ ] Change `Include in global result` and verify changes picked up by PT Run
    - [ ] Clear `Direct activation phrase` and uncheck `Include in global result`. Verify a warning message is shown.
    - [ ] Disable all plugins and verify the warning message is shown.
-  
+
 ## Shortcut Guide
  * Run PowerToys as user:
    - [ ] Verify `Win + Shift + /` opens the guide
