@@ -229,7 +229,7 @@ For all the remapping below, try pressing and releasing the remapped key/shortcu
    - [ ] Verify `Win + Shift + /` opens the guide
    - [ ] Verify some of the shortcuts shown in the guide work and the guide is closed when pressed
 
-### OOBE
+## OOBE
  * Quit PowerToys
  * Delete %localappdata%\Microsoft\PowerToys
  - [ ] Start PowerToys and verify OOBE opens
