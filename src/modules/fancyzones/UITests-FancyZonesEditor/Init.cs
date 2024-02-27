@@ -23,12 +23,10 @@ namespace Microsoft.FancyZonesEditor.UITests
                 sourceDirPath = Path.GetFullPath($"{Environment.CurrentDirectory}" + @".\..\..\..\..\..\"); // local
             }
 
-            context.WriteLine($"source dir: {sourceDirPath}");
+            context.WriteLine($"Source dir: {sourceDirPath}");
             string winAppDriver = Path.Combine(sourceDirPath, @".\deps\WinAppDriver", "WinAppDriver.exe");
 
             context.WriteLine($"Attempting to launch WinAppDriver at: {winAppDriver}");
-            context.WriteLine($"Working directory: {Environment.CurrentDirectory}");
-
             appDriver = Process.Start(winAppDriver);
         }
 
