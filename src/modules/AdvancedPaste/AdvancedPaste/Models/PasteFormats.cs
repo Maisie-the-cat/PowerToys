@@ -10,5 +10,7 @@ namespace AdvancedPaste.Models
             Markdown,
             Json,
             Custom,
+            AudioToText,
+            File,
     }
 }
