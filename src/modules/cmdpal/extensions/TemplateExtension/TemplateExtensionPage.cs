@@ -16,6 +16,18 @@ internal sealed class TemplateExtensionPage : ListPage
         Icon = new(string.Empty);
         Name = "TemplateDisplayName";
     }
+
+    public override ISection[] GetItems()
+    {
+        return [
+            new ListSection()
+            {
+                Items = [
+                    new ListItem(new NoOpAction()) { Title = "TODO: Implement your extension here" }
+                ],
+            }
+        ];
+    }
 }
 
 [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1402:File may only contain a single type", Justification = "This is sample code")]
