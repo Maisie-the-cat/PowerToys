@@ -10,9 +10,9 @@ namespace AdvancedPaste.Models;
 public enum ClipboardFormat
 {
     None,
-    Text = 1,
+    Text = 1 << 0,
     Html = 1 << 1,
     Audio = 1 << 2,
     Image = 1 << 3,
-    File = 1 << 4,
+    ImageFile = 1 << 4,
 }
