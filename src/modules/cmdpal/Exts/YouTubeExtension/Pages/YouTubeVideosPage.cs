@@ -9,10 +9,13 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 using Microsoft.CmdPal.Extensions;
 using Microsoft.CmdPal.Extensions.Helpers;
+using SamplePagesExtension;
 using YouTubeExtension.Helper;
+using YouTubeExtension.Pages;
 
 namespace YouTubeExtension;
 
@@ -39,7 +42,7 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
         var section = new ListSection()
         {
             Title = "Search Results",
-            Items = items.Select(video => new ListItem(new LinkAction(video))
+            Items = items.Select(video => new ListItem(new OpenVideoLinkAction(video))
             {
                 Title = video.Title,
                 Subtitle = $"{video.Author}",
@@ -54,6 +57,11 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
                                    Text = video.PublishedAt.ToString("MMMM dd, yyyy", CultureInfo.InvariantCulture), // Show the date of the video post
                                }
                         ],
+                MoreCommands = [
+                    new CommandContextItem(new OpenChannelLinkAction(video)),
+                    new CommandContextItem(new YouTubeVideoInfoMarkdownPage()),
+                    new CommandContextItem(new YouTubeAPIPage()),
+                ],
             }).ToArray(),
         };
 
@@ -74,7 +82,7 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
             try
             {
                 // Send the request to the YouTube API with the provided query
-                var response = await client.GetStringAsync($"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q={query}&key={apiKey}&maxResults=20");
+                var response = await client.GetStringAsync($"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q={query}&key={apiKey}&maxResults=2");
                 var json = JsonNode.Parse(response);
 
                 // Parse the response
@@ -88,6 +96,8 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
                             Title = item["snippet"]?["title"]?.ToString() ?? string.Empty,
                             Link = $"https://www.youtube.com/watch?v={item["id"]?["videoId"]?.ToString()}",
                             Author = item["snippet"]?["channelTitle"]?.ToString() ?? string.Empty,
+                            ChannelId = item["snippet"]?["channelId"]?.ToString() ?? string.Empty,
+                            ChannelUrl = $"https://www.youtube.com/channel/{item["snippet"]?["channelId"]?.ToString()}" ?? string.Empty,
                             ThumbnailUrl = item["snippet"]?["thumbnails"]?["default"]?["url"]?.ToString() ?? string.Empty, // Get the default thumbnail URL
                             Captions = "Captions not available", // Placeholder for captions; You can integrate with another API if needed
                             PublishedAt = DateTime.Parse(item["snippet"]?["publishedAt"]?.ToString(), CultureInfo.InvariantCulture), // Use CultureInfo.InvariantCulture
