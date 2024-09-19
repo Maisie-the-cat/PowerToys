@@ -13,18 +13,16 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using Microsoft.CmdPal.Extensions;
 using Microsoft.CmdPal.Extensions.Helpers;
-using SamplePagesExtension;
-using YouTubeExtension.Helper;
-using YouTubeExtension.Pages;
+using YouTubeExtension.Actions;
 
-namespace YouTubeExtension;
+namespace YouTubeExtension.Pages;
 
 internal sealed partial class YouTubeVideosPage : DynamicListPage
 {
     public YouTubeVideosPage()
     {
         Icon = new("https://www.youtube.com/favicon.ico");
-        Name = "YouTube";
+        Name = "YouTube (Video Search)";
         this.ShowDetails = true;
     }
 
@@ -42,15 +40,15 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
         var section = new ListSection()
         {
             Title = "Search Results",
-            Items = items.Select(video => new ListItem(new OpenVideoLinkAction(video))
+            Items = items.Select(video => new ListItem(new OpenVideoLinkAction(video.Link))
             {
                 Title = video.Title,
-                Subtitle = $"{video.Author}",
+                Subtitle = $"{video.Channel}",
                 Details = new Details()
                 {
                     Title = video.Title,
                     HeroImage = new(video.ThumbnailUrl),
-                    Body = $"{video.Author}",
+                    Body = $"{video.Channel}",
                 },
                 Tags = [new Tag()
                                {
@@ -58,8 +56,8 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
                                }
                         ],
                 MoreCommands = [
-                    new CommandContextItem(new OpenChannelLinkAction(video)),
-                    new CommandContextItem(new YouTubeVideoInfoMarkdownPage()),
+                    new CommandContextItem(new OpenChannelLinkAction(video.ChannelUrl)),
+                    new CommandContextItem(new YouTubeVideoInfoMarkdownPage(video)),
                     new CommandContextItem(new YouTubeAPIPage()),
                 ],
             }).ToArray(),
@@ -77,7 +75,7 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
 
         var videos = new List<YouTubeVideo>();
 
-        using (HttpClient client = new HttpClient())
+        using HttpClient client = new HttpClient();
         {
             try
             {
@@ -94,12 +92,12 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
                         videos.Add(new YouTubeVideo
                         {
                             Title = item["snippet"]?["title"]?.ToString() ?? string.Empty,
+                            VideoId = item["id"]?["videoId"]?.ToString() ?? string.Empty,
                             Link = $"https://www.youtube.com/watch?v={item["id"]?["videoId"]?.ToString()}",
-                            Author = item["snippet"]?["channelTitle"]?.ToString() ?? string.Empty,
+                            Channel = item["snippet"]?["channelTitle"]?.ToString() ?? string.Empty,
                             ChannelId = item["snippet"]?["channelId"]?.ToString() ?? string.Empty,
                             ChannelUrl = $"https://www.youtube.com/channel/{item["snippet"]?["channelId"]?.ToString()}" ?? string.Empty,
                             ThumbnailUrl = item["snippet"]?["thumbnails"]?["default"]?["url"]?.ToString() ?? string.Empty, // Get the default thumbnail URL
-                            Captions = "Captions not available", // Placeholder for captions; You can integrate with another API if needed
                             PublishedAt = DateTime.Parse(item["snippet"]?["publishedAt"]?.ToString(), CultureInfo.InvariantCulture), // Use CultureInfo.InvariantCulture
                         });
                     }
@@ -111,11 +109,7 @@ internal sealed partial class YouTubeVideosPage : DynamicListPage
                 videos.Add(new YouTubeVideo
                 {
                     Title = "Error fetching data",
-                    Link = string.Empty,
-                    Author = $"Error: {ex.Message}",
-                    ThumbnailUrl = string.Empty,
-                    Captions = string.Empty,
-                    PublishedAt = DateTime.MinValue,
+                    Channel = $"Error: {ex.Message}",
                 });
             }
         }
