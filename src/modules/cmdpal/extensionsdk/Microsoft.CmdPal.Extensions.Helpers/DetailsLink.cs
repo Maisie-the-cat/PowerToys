@@ -4,7 +4,7 @@
 
 namespace Microsoft.CmdPal.Extensions.Helpers;
 
-public class DetailsLink : IDetailsLink
+public partial class DetailsLink : IDetailsLink
 {
     public Uri? Link { get; set; }
 
