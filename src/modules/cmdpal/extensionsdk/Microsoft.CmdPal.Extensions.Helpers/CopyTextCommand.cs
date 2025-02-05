@@ -2,7 +2,7 @@
 // The Microsoft Corporation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-namespace Microsoft.CmdPal.Extensions.Helpers;
+namespace Microsoft.CommandPalette.Extensions.Toolkit;
 
 public partial class CopyTextCommand : InvokableCommand
 {
@@ -14,7 +14,7 @@ public partial class CopyTextCommand : InvokableCommand
     {
         Text = text;
         Name = "Copy";
-        Icon = new("\uE8C8");
+        Icon = new IconInfo("\uE8C8");
     }
 
     public override ICommandResult Invoke()

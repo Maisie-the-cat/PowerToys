@@ -2,7 +2,7 @@
 // The Microsoft Corporation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-namespace Microsoft.CmdPal.Extensions.Helpers;
+namespace Microsoft.CommandPalette.Extensions.Toolkit;
 
 public sealed partial class OpenUrlCommand : InvokableCommand
 {
@@ -14,7 +14,7 @@ public sealed partial class OpenUrlCommand : InvokableCommand
     {
         _target = target;
         Name = "Open";
-        Icon = new("\uE8A7");
+        Icon = new IconInfo("\uE8A7");
     }
 
     public override CommandResult Invoke()
