@@ -15,5 +15,6 @@ namespace KeyboardManagerEditorUI.Interop
         RemapShortcut = 0,
         RunProgram = 1,
         OpenUri = 2,
+        RemapText = 3,
     }
 }
