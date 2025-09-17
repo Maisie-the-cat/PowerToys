@@ -15,12 +15,8 @@ using Windows.Foundation;
 
 namespace Microsoft.CmdPal.Core.ViewModels;
 
-public partial class ListViewModel : PageViewModel, IDisposable
+public partial class ListViewModel : PageViewModel, IListViewModel
 {
-    // private readonly HashSet<ListItemViewModel> _itemCache = [];
-
-    // TODO: Do we want a base "ItemsPageViewModel" for anything that's going to have items?
-
     // Observable from MVVM Toolkit will auto create public properties that use INotifyPropertyChange change
     // https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/observablegroupedcollections for grouping support
     [ObservableProperty]
@@ -37,7 +33,7 @@ public partial class ListViewModel : PageViewModel, IDisposable
     private InterlockedBoolean _isLoading;
     private bool _isFetching;
 
-    public event TypedEventHandler<ListViewModel, object>? ItemsUpdated;
+    public event TypedEventHandler<IListViewModel, object>? ItemsUpdated;
 
     public bool ShowEmptyContent =>
         IsInitialized &&
