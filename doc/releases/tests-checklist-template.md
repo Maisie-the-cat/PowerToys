@@ -28,11 +28,6 @@
    * Create a new user and install per-user version there as well. Go trhough different modules and ensure that they are working correctly. Ensure that changing settings for one user does not change settings of other user.
 
 ## Functional tests
-
- Regressions:
- - [ ] https://github.com/microsoft/PowerToys/issues/1414#issuecomment-593529038
- - [ ] https://github.com/microsoft/PowerToys/issues/1524
-
 ## Localization
  Change the Windows language to a language different than English. Then verify if the following screens change their language:
  - [ ] System tray menu items
@@ -74,6 +69,7 @@
  - [ ] Try to launch a module from the launch screen in the flyout.
  - [ ] Try disabling a module in the all apps screen in the flyout, make it a module that's launchable from the launch screen. Verify that the module is disabled and that it also disappeared from the launch screen in the flyout.
  - [ ] Open the main settings screen on a module page. Verify that when you disable/enable the module on the flyout, that the Settings page is updated too.
+ - [ ] Quick Access should be able to toggle Mouse Cursor module on/off
 
 **Settings backup/restore:**
  - [ ] In the General tab, create a backup of the settings.
@@ -82,7 +78,6 @@
 
 **Tray Icon show/hide:**
  - [ ] In the General toggle "show tray icon", make sure the tray icon show/hide in system tray
-
 
 
 ## Color Picker
@@ -393,6 +388,9 @@ For all the remapping below, try pressing and releasing the remapped key/shortcu
         - [ ] Click on the `Renamed` column to filter results.
         - [ ] Click on the `Original` column to cycle between checked and unchecked items.
 
+* PowerRename can extract metadata (e.g., EXIF and XMP) from photos **new**
+
+
 ## [PowerToys Run](tests-checklist-template-powertoys-runner-section.md)
 
  * Enable PT Run in settings and ensure that the hotkey brings up PT Run
@@ -521,7 +519,12 @@ Mouse Jump:
     - [ ] Unplug additional monitors and confirm that Mouse Jump still works correctly.
     - [ ] Disable Mouse Jump and verify that the module is not activated when you press the activation shortcut.
 
-## Awake
+Cursor Wrap: **new**
+ - [ ] Ensure Cursor wrap is disabled by default upon upgrade.
+ - [ ] Turn on cursor wrap and test if it can work without error.
+ - [ ] Test in multi screen to see if it can work without error.
+ 
+ ## Awake
  - [ ] Try out the features and see if they work, no list at this time.
 
 ## Always on Top
@@ -605,6 +608,9 @@ Mouse Jump:
    - [ ] Launch as Administrator.
    - [ ] Show a warning at startup.
    - [ ] Additional lines position.
+  
+  * Hosts file retention configuration  **new**
+   - [ ] Configure hosts file retention settings and make sure it works
 
 ## File Locksmith
  * Start the PowerToys installer executable and let it stay in the initial screen.
@@ -681,6 +687,10 @@ Mouse Jump:
 * Open with a default program
    - [ ] By clicking a button.
    - [ ] By pressing enter. 
+
+* Peek should be able to launch through CLI **new**
+   - [ ] Can use peek command to peek files
+   - [ ] Peek can work without problem when a peek session is on
   
  - [ ] Switch between files in the folder using `LeftArrow` and `RightArrow`, verify you can switch between all files in the folder.
  - [ ] Open multiple files, verify you can switch only between selected files.
@@ -739,6 +749,9 @@ Mouse Jump:
  * Test Settings:
    - [ ] Change the rest of available settings on MWB page and verify that each setting works as described.
 
+  * Horizonton scroll **new**
+   - [ ] Verify horizontol scrolling is working as expected in MWB session
+   
 ## Crop And Lock
  * Thumbnail mode
    - [ ] Test with win32 app
@@ -996,3 +1009,6 @@ Mouse Jump:
    - [ ] Change `Global hot key` and verify changes are picked up by Command Palette
    - [ ] Change `Alias` and verify changes picked up by Command Palette
    - [ ] Disable all extensions and verify the warning message is shown (Currently not support).
+
+
+## Light Switch
