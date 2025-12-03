@@ -10,13 +10,12 @@ using System.Text.Json;
 using ManagedCommon;
 using Microsoft.PowerToys.Settings.UI.Library;
 using PowerToys.GPOWrapper;
+using RunnerV2.Helpers;
 
 namespace RunnerV2.ModuleInterfaces
 {
     public partial class AlwaysOnTopModuleInterface : IPowerToysModule, IDisposable
     {
-        private static readonly ushort _pinHotkeyAtom = NativeMethods.AddAtomW("PowerToys_AlwaysOnTop_PinHotkey");
-
         public bool Enabled => new SettingsUtils().GetSettings<GeneralSettings>().Enabled.AlwaysOnTop;
 
         public string Name => "AlwaysOnTop";
@@ -34,6 +33,8 @@ namespace RunnerV2.ModuleInterfaces
             terminateEventWrapper.Dispose();
             _pinEventWrapper?.Dispose();
             _pinEventWrapper = null;
+
+            ProcessHelper.ScheudleProcessKill("PowerToys.AlwaysOnTop");
         }
 
         public void Enable()
