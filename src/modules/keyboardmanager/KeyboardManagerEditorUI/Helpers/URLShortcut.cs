@@ -15,5 +15,7 @@ namespace KeyboardManagerEditorUI.Helpers
         public List<string> Shortcut { get; set; } = new List<string>();
 
         public string URL { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
     }
 }
