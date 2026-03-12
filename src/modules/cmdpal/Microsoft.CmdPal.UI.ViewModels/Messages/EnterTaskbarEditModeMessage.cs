@@ -2,6 +2,6 @@
 // The Microsoft Corporation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-namespace Microsoft.CmdPal.UI.ViewModels.Messages;
-
-public record EnterTaskbarEditModeMessage();
+// This file is intentionally left empty.
+// EnterEditModeMessage and ExitEditModeMessage in EnterDockEditModeMessage.cs
+// replaced the separate dock/taskbar edit mode messages.
