@@ -7,4 +7,6 @@ namespace Microsoft.CmdPal.UI.ViewModels;
 public interface IPageInteractionEventSource
 {
     event EventHandler? FocusSearchRequested;
+
+    event EventHandler<PageDragStateChangedEventArgs>? DragStateChanged;
 }
