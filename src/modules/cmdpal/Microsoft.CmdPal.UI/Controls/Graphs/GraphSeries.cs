@@ -6,4 +6,4 @@ using Windows.UI;
 
 namespace Microsoft.CmdPal.UI.Controls.Graphs;
 
-public sealed record GraphSeries(string Name, Color? Color = null);
+public sealed record GraphSeries(string Name, Color? Color = null, GraphStrokeStyle LineStyle = GraphStrokeStyle.Solid, bool IsReadoutOnly = false, string ReadoutValueSuffix = "");
