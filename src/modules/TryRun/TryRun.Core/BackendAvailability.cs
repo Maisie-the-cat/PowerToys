@@ -4,4 +4,7 @@
 
 namespace PowerToys.TryRun.Core;
 
-public sealed record BackendAvailability(bool WindowsAvailable, bool LinuxAvailable, string WindowsDetail, string LinuxDetail, string NativeVersion);
+public sealed record BackendAvailability(bool WindowsAvailable, bool LinuxAvailable, string WindowsDetail, string LinuxDetail, string NativeVersion)
+{
+    public bool NativeDenialCaptureAvailable { get; init; }
+}
