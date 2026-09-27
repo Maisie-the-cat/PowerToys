@@ -12,4 +12,5 @@ internal enum IconLoadDemandStage
     WorkerActive,
     Completed,
     Rejected,
+    Abandoned,
 }
